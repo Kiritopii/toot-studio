@@ -19,3 +19,4 @@ Every push to `main` builds a new APK automatically (GitHub Actions).
 - `app/src/main/java/.../MainActivity.java`: the Android shell (mic permission, file picker, saving and sharing).
 
 `app/toot.keystore` signs the APK so that updates install over the previous version. It is a hobby-app key; use your own for anything published to a store.
+Fonts: Rubik and Inter are downloaded from github.com/google/fonts during the build (SIL Open Font License).

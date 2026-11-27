@@ -23,6 +23,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Bundle fonts (Rubik and Inter, SIL Open Font License)
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/Rubik.ttf "https://github.com/google/fonts/raw/main/ofl/rubik/Rubik%5Bwght%5D.ttf" || echo "Rubik download failed"
+          curl -fsSL -o app/src/main/assets/fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf" || echo "Inter download failed"
+          ls -la app/src/main/assets/fonts
+
       - name: Build signed APK
         run: gradle assembleRelease --no-daemon --stacktrace
 

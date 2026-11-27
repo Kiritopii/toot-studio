@@ -17,6 +17,7 @@ import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -74,6 +75,26 @@ public class MainActivity extends Activity {
                 } catch (Exception ignored) {
                 }
                 return true;
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                String path = u.getPath();
+                if (HOST.equals(u.getHost()) && path != null && path.startsWith("/fonts/")
+                        && path.endsWith(".ttf") && !path.contains("..")) {
+                    try {
+                        WebResourceResponse r = new WebResourceResponse("font/ttf", null,
+                                getAssets().open(path.substring(1)));
+                        java.util.Map<String, String> headers = new java.util.HashMap<>();
+                        headers.put("Access-Control-Allow-Origin", "*");
+                        r.setResponseHeaders(headers);
+                        return r;
+                    } catch (Exception ignored) {
+                        return null;
+                    }
+                }
+                return null;
             }
         });
 
